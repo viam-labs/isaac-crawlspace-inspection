@@ -1,0 +1,24 @@
+# The only source of house dimensions. Inches unless a key ends in _m. Origin: footprint centre at nominal grade.
+# X runs along the 50 ft side, Y along the 30 ft side, Z up. This file and the seed below decide the whole house; every script reads it and nothing else.
+seed: 126              # other ground, framing, services, holes and issues in the same plan
+rough: 2               # 0 plain ground, 1 trenches, mounds and divots, 2 also an old foundation wall across the space
+sites: true            # animal holes, a hollow with water and one under the drain
+length: 600            # 50 ft
+width: 360             # 30 ft -> 1500 sq ft
+block: {l: 16, h: 8, t: 8, mortar: 0.375}
+courses: 4
+footing: {w: 20, top: -0.8, h: 10}
+sill: {w: 5.5, h: 1.5, piece: 144}
+anchor_bolts: {spacing: 66, end: 10}
+joist: {t: 1.5, h: 9.25, spacing: 16}
+girder: {plies: 3, h: 9.25}
+piers: {spacing: 84, size: 16, courses: 3}
+subfloor: {t: 0.71875, sheet: [96, 48]}
+insulated: false
+doors:                 # opening starts at grade; pos is along the wall from the footprint centre
+  A: {wall: west, pos: -96, w: 36, h: 24}
+  B: {wall: south, pos: 220, w: 36, h: 24}
+door_frame: {t: 1.5, threshold_proud: 0.6}
+vents: {w: 16, h: 8, count_long: 6, count_short: 4, corner: 30}
+ground: {cell_m: 0.04, margin_m: 3.0, undulation_m: 0.025, clod_m: 0.006, mounds: 9, mound_m: 0.055}
+debris: {offcuts: 10, blocks: 5}
