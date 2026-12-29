@@ -38,8 +38,14 @@ Use the Viam MCP tools if you have them; the Viam app's buttons do the same. She
 6. **Check the resources.** `read_machine_status` must list as ready: `sim-world`, `inspection-camera`, `north-west-camera`, `north-east-camera`,
    `south-west-camera`, `south-east-camera`. If `read_machine_logs` shows `StreamTerminatedError`, or resources stay unready after five minutes,
    stop the simulation and start it again.
-7. **Look at one picture** from a corner camera: a dirt floor, grey block walls and piers, wooden joists above, pipes and ducts. The rooms are lit; deep shadows in the trenches and under the ducts are normal.
-8. **Run the tour:** `.venv/bin/python scripts/tour.py`. Expect 117 views in two to four minutes. If it is cut off, run it again; it goes on where it stopped.
+7. **Look at one picture** from a corner camera:
+
+   ```sh
+   .venv/bin/python scripts/picture.py south-west-camera     # writes tour/south-west-camera.jpg
+   ```
+
+   It should show a dirt floor, grey block walls and piers, wooden joists above, pipes and ducts. The rooms are lit; deep shadows in the trenches and under the ducts are normal.
+8. **Run the tour:** `.venv/bin/python scripts/tour.py`. Expect 117 views in two to three minutes. If it is cut off, run it again; it goes on where it stopped.
 9. **Score it:**
 
    ```sh
@@ -52,6 +58,9 @@ Use the Viam MCP tools if you have them; the Viam app's buttons do the same. She
 
 ## Things that will trip you up
 
+- The logs show errors at every start that do no harm: Warp CUDA errors (`cuDeviceGetUuid`, error 36), `nvidia-smi` permission denied, GLFW and display messages, and `Hub failed to launch`.
+- The corner cameras return one picture, named after the camera. `inspection-camera` returns two, `color` and `depth`.
+- A picture that is one flat, blurred colour means the camera is inside something or right in front of it. Move the mount.
 - The first picture after a camera move can be blurred while surfaces load. Read twice and keep the second.
 - Depth comes in the `depth` image of `get_images`, in millimetres along the view. A point cloud from the camera is in the camera's own frame.
 - Light colours in the config must be between 0 and 1.

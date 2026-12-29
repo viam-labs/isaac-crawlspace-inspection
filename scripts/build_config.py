@@ -41,7 +41,7 @@ hx, hy = t.half
 for name, d in c["doors"].items():  # daylight just outside each access door
     s, w = d["pos"] * house.IN, d["wall"]; lights.append({"type": "point", "position": [round(float(v), 3) for v in {"west": (-hx - .6, s, .6), "east": (hx + .6, s, .6), "south": (s, -hy - .6, .6), "north": (s, hy + .6, .6)}[w]], "color": DAY})
 world = {"name": W, "model": "viam-labs:isaac-sim:world", "type": "generic", "attributes": {"headless": True, "livestream": False, "usd_stage": f"{PKG}/stage.usda", "physics_dt": 1 / 60, "rendering_dt": 1 / 15, "real_time": True, "boot_timeout_sec": 900, "camera_idle_sec": .5,
-         "lighting": {"lights": lights}, "props": [{"type": "usd", "name": "mount", "usd_path": f"{PKG}/mount.usda", "position": near(0, .9, .35, .15)}]}}
+         "lighting": {"lights": lights}, "props": [{"type": "usd", "name": "mount", "usd_path": f"{PKG}/mount.usda", "position": near(-1.35, .65, .43, .15)}]}}
 comps = [world, {"name": "inspection-camera", "model": "viam-labs:isaac-sim:camera", "type": "camera", "depends_on": [W], "attributes": {"world": W, "parent_prim": "/World/mount", "local_position": [0, 0, 0], "local_orientation_rpy_deg": [90, 0, -90], "width": 1280, "height": 720, "fov_deg": 80, "depth": True}}]
 for ns, sy in (("south", -1), ("north", 1)):
     for ew, sx in (("west", -1), ("east", 1)):

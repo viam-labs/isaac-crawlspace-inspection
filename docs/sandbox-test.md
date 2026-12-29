@@ -55,6 +55,15 @@ Run with the scripts of this repository on the exact archive below, loaded as a 
 
 The issue rule is tested in `tests/test_score.py`, without a simulator.
 
+## Clean test
+
+A Claude session that knew nothing about the project cloned this repository and followed `CLAUDE.md` on a new machine, with `machine.json` and the scene package it names. Nothing had to be repaired.
+
+- **Ready** about 82 s after the start.
+- **Tour:** 163 s at 1.00 of real time. The scan passes: 94 of 94 wall pieces, 4 of 4 corners, 100.0 % of open ground.
+- **Found and corrected:** the inspection camera started 15 cm in front of a pier and showed only blank wall, and the example pose in the README lay inside that pier. Both are now in open space, with a test. `scripts/picture.py` was added for the first look.
+- **Second run with those corrections,** same machine: first picture 92 s after the start, the start view and the README's example both clear, tour 161 s at 1.00 of real time, same score.
+
 ## Not tested
 
 - How much memory the simulation uses.

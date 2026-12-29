@@ -4,5 +4,6 @@ build/
 assets/source/
 .scratch/
 tour/
+findings.json
 machine.mine.json
 .pytest_cache/

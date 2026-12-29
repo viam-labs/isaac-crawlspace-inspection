@@ -102,11 +102,14 @@ In the same way, `truth/` holds the answers. The scorer needs them; do not let y
 The camera rides on a prop called `mount`. Send this command to `sim-world`:
 
 ```json
-{"command": "set_prop_pose", "prop": "mount", "position": [0, 0.9, 0.35], "orientation_wxyz": [1, 0, 0, 0]}
+{"command": "set_prop_pose", "prop": "mount", "position": [-1.35, 0.65, 0.43], "orientation_wxyz": [0.683, -0.183, 0.183, 0.683]}
 ```
+
+This one looks along y (yaw 90 degrees) and 30 degrees down.
 
 - The camera looks along the mount's x axis with z up. To turn by `yaw` and look down by `pitch`, use w = cos(yaw/2) cos(pitch/2), x = -sin(yaw/2) sin(pitch/2), y = cos(yaw/2) sin(pitch/2), z = sin(yaw/2) cos(pitch/2).
 - Nothing stops the mount from passing through walls or the ground. Keeping it to places a real camera could reach is up to you.
+- A picture that is one flat, blurred colour means the camera is inside something or right in front of it.
 - The first picture after a move can show blurred surfaces. Take a second one.
 - Depth is measured along the view, in millimetres. `score/cloud.py` turns a depth picture into points in the house frame.
 
@@ -116,7 +119,7 @@ Module `viam-labs:isaac-sim` 0.0.8, Isaac Sim 5.0.0, 2026-12-29. Details are in 
 
 | Check | Result |
 |---|---|
-| Full tour, 117 views, two reads each | 134 and 160 s in two sessions |
+| Full tour, 117 views, two reads each | 134 to 163 s in four sessions |
 | Real-time factor during the tour, with the camera read all the time | 1.00 |
 | Score of the tour's scan | passes: 94 of 94 wall pieces, 4 of 4 corners, 100 % of open ground |
 | Depth against the known walls | 90 % of points within 0.5 cm |
@@ -154,7 +157,7 @@ The build stops if an item does not lie on its surface, cannot be seen, or could
 | `scene/` | the code that writes the scene, places the issues, checks them and plans the tour |
 | `score/` | the scan and issue rules, and depth pictures to points |
 | `truth/` | the answers, for the scorer |
-| `scripts/` | write the config, run the tour, pack and upload the scene |
+| `scripts/` | write the config, save a picture, run the tour, pack and upload the scene |
 | `tests/` | checks that need no simulator |
 | `docs/` | what was tested and how; where each asset comes from |
 
